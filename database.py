@@ -14,7 +14,6 @@ def connect():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
-# ================= OWNER =================
 def add_owner(owner_id, name, address):
     conn = connect()
     try:
@@ -48,7 +47,6 @@ def delete_owner(owner_id):
     finally:
         conn.close()
 
-# ================= OWNER PHONE =================
 def add_owner_phone(owner_id, phone_number):
     conn = connect()
     try:
@@ -76,7 +74,6 @@ def delete_owner_phone(owner_id, phone_number):
     finally:
         conn.close()
 
-# ================= VEHICLE =================
 def add_vehicle(vin, make, model, year, color, owner_id):
     conn = connect()
     try:
@@ -114,7 +111,6 @@ def delete_vehicle(vin):
     finally:
         conn.close()
 
-# ================= DRIVER =================
 def add_driver(driver_id, name, license_number):
     conn = connect()
     try:
@@ -151,7 +147,6 @@ def delete_driver(driver_id):
     finally:
         conn.close()
 
-# ================= DRIVER PHONE =================
 def add_driver_phone(driver_id, phone_number):
     conn = connect()
     try:
@@ -179,7 +174,6 @@ def delete_driver_phone(driver_id, phone_number):
     finally:
         conn.close()
 
-# ================= AUTHORIZATION =================
 def authorize_driver(driver_id, vin):
     conn = connect()
     try:
@@ -197,7 +191,6 @@ def get_authorizations():
         conn.close()
     return data
 
-# ================= SERVICE CENTER =================
 def add_service_center(center_id, name, address, phone):
     conn = connect()
     try:
@@ -235,7 +228,6 @@ def delete_service_center(center_id):
     finally:
         conn.close()
 
-# ================= INSURANCE POLICY =================
 def add_insurance(policy_number, provider, start_date, end_date, coverage_type, vin):
     conn = connect()
     try:
@@ -273,7 +265,6 @@ def delete_insurance(policy_number):
     finally:
         conn.close()
 
-# ================= MAINTENANCE =================
 def add_maintenance(vin, record, date, service, cost, mileage, notes, center):
     conn = connect()
     try:
@@ -339,7 +330,6 @@ def avg_cost(vin):
         conn.close()
     return val
 
-# ================= SEARCH FUNCTIONS =================
 def search_owners(search_term):
     conn = connect()
     try:

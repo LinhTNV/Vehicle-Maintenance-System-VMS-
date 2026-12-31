@@ -12,7 +12,6 @@ root.title("Vehicle Maintenance System")
 root.geometry("1000x750")
 root.configure(bg="#1e1e1e")
 
-#Success/failure message
 def show(frame):
     frame.tkraise()
 
@@ -49,12 +48,10 @@ def clear_result():
     clear_status()
     clear_table()
 
-#Header with help button
 header_frame = tk.Frame(root, bg="#1e1e1e", height=40)
 header_frame.pack(fill="x", padx=10, pady=(5, 0))
 header_frame.pack_propagate(False)
 
-#Container for frames
 container = tk.Frame(root, bg="#1e1e1e")
 container.pack(fill="both", expand=True)
 
@@ -67,7 +64,6 @@ for name in ["menu", "owner", "vehicle", "driver", "maintenance", "service_cente
     f.grid(row=0, column=0, sticky="nsew")
     frames[name] = f
 
-#Output
 output_frame = tk.Frame(root, bg="#000000", bd=1, relief="solid", width=760, height=260)
 output_frame.pack(padx=100, pady=(0,10))
 output_frame.pack_propagate(False)
@@ -575,7 +571,6 @@ sc.pack(expand=True)
 tk.Label(sc, text="SEARCH", font=("Arial", 18, "bold"),
          fg="white", bg="#1e1e1e").pack(pady=(10, 20))
 
-# Search type selector
 search_type_frame = tk.Frame(sc, bg="#1e1e1e")
 search_type_frame.pack(pady=5)
 
@@ -595,7 +590,6 @@ for text, value in search_options:
     tk.Radiobutton(search_type_frame, text=text, variable=search_type, value=value,
                    fg="white", bg="#1e1e1e", selectcolor="#444444").pack(side="left", padx=5)
 
-# Search input
 search_input_frame = tk.Frame(sc, bg="#1e1e1e")
 search_input_frame.pack(pady=10)
 
@@ -638,7 +632,6 @@ def perform_search():
     except Exception as e:
         set_status(f"ERROR: {e}")
 
-# Search button
 search_btn_frame = tk.Frame(sc, bg="#1e1e1e")
 search_btn_frame.pack(pady=10)
 
@@ -771,6 +764,5 @@ help_canvas.config(scrollregion=help_canvas.bbox("all"))
 
 tk.Button(h, text="Back", command=lambda: show(frames["menu"])).pack(pady=10)
 
-#Start
 show(frames["menu"])
 root.mainloop()
